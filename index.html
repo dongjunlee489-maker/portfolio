@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이동준 | 영상 촬영 · 편집 포트폴리오</title>
+  <!-- Tailwind CSS 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Inter 웹폰트 로드 (가독성 최적화) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#1A1D20',
+              muted: '#5C6470',
+              border: '#E5E8EB',
+              bg: '#F8F9FA',
+              accent: '#2563EB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 부드러운 스크롤 및 기본 스타일 정돈 */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FFFFFF;
+      color: #1A1D20;
+    }
+    /* 썸네일 호버 시 미세한 줌 효과 */
+    .video-card:hover .thumb-img {
+      transform: scale(1.03);
+    }
+    .thumb-img {
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+  </style>
+</head>
+<body class="bg-white text-brand-dark antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- =================================================================
+       1. 상단 네비게이션 바 (심플 & 고정)
+  ================================================================== -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-brand-border">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="text-base font-bold tracking-tight text-brand-dark flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+        <span>LEE DONGJUN</span>
+      </a>
+      <nav class="flex items-center gap-5 sm:gap-7 text-sm font-medium text-brand-muted">
+        <a href="#works" class="hover:text-brand-dark transition-colors">Works</a>
+        <a href="#contact" class="hover:text-brand-dark transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =================================================================
+       2. 히어로 / 프로필 섹션 (이름, 한 줄 소개, 연락처 수정 영역)
+  ================================================================== -->
+  <section class="border-b border-brand-border bg-brand-bg/50">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <!-- 이름 -->
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-brand-dark mb-4">
+          이동준
+        </h1>
+
+        <!-- 한 줄 소개 -->
+        <p class="text-lg sm:text-xl text-slate-700 font-normal leading-relaxed mb-6">
+          "현장의 흐름을 읽고, 사람의 진솔한 이야기를 담백하게 기록합니다."
+        </p>
+
+        <!-- 핵심 역량 키워드 태그 -->
+        <div class="flex flex-wrap gap-2 mb-8">
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-brand-border text-xs sm:text-sm text-brand-muted font-medium">#행사스케치</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-brand-border text-xs sm:text-sm text-brand-muted font-medium">#휴먼다큐멘터리</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-brand-border text-xs sm:text-sm text-brand-muted font-medium">#홍보영상</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-brand-border text-xs sm:text-sm text-brand-muted font-medium">#AI영상디자인</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-brand-border text-xs sm:text-sm text-brand-muted font-medium">#촬영및편집</span>
+        </div>
+
+        <!-- 연락처 버튼 영역 -->
+        <div id="contact" class="flex flex-wrap items-center gap-3 pt-2">
+          <!-- 이메일 복사 버튼 -->
+          <button
+            type="button"
+            onclick="copyText('jun0260244@naver.com', '이메일 주소가 복사되었습니다.')"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-dark text-white text-sm font-medium hover:bg-slate-800 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>jun0260244@naver.com</span>
+          </button>
+
+          <!-- 전화번호 복사 버튼 -->
+          <button
+            type="button"
+            onclick="copyText('010-2071-7181', '연락처가 복사되었습니다.')"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-brand-border text-brand-dark text-sm font-medium hover:bg-slate-50 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-brand-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>010-2071-7181</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       3. 포트폴리오 메인 섹션 (카테고리 필터 + 6개 영상 그리드)
+  ================================================================== -->
+  <main id="works" class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+    <!-- 섹션 타이틀 및 카테고리 필터 탭 -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-brand-dark">Selected Works</h2>
+        <p class="text-sm text-brand-muted mt-1">썸네일을 클릭하면 바로 영상을 재생할 수 있습니다.</p>
+      </div>
+
+      <!-- 필터 버튼 그룹 -->
+      <div id="filter-buttons" class="flex flex-wrap gap-2">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-brand-dark text-white transition-all cursor-pointer">
+          전체 (6)
+        </button>
+        <button data-filter="행사·홍보" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-brand-bg text-brand-muted hover:text-brand-dark border border-brand-border transition-all cursor-pointer">
+          행사·홍보 (3)
+        </button>
+        <button data-filter="다큐멘터리" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-brand-bg text-brand-muted hover:text-brand-dark border border-brand-border transition-all cursor-pointer">
+          다큐멘터리 (1)
+        </button>
+        <button data-filter="공모전·AI" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-brand-bg text-brand-muted hover:text-brand-dark border border-brand-border transition-all cursor-pointer">
+          공모전·AI (2)
+        </button>
+      </div>
+    </div>
+
+    <!-- 비디오 카드 그리드 컨테이너 (JS로 동적 렌더링) -->
+    <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- JavaScript에서 카드가 자동으로 생성됩니다 -->
+    </div>
+  </main>
+
+  <!-- =================================================================
+       4. 하단 푸터
+  ================================================================== -->
+  <footer class="border-t border-brand-border bg-brand-bg/40 mt-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-brand-muted">
+      <p>© 2026 이동준. All rights reserved.</p>
+      <a href="#" class="inline-flex items-center gap-1.5 text-slate-600 hover:text-brand-dark font-medium transition-colors">
+        <span>맨 위로</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       5. 비디오 플레이어 모달 (클릭 시 팝업 재생)
+  ================================================================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-brand-border animate-fadeIn" onclick="event.stopPropagation()">
+      <!-- 모달 상단 바 -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-brand-border bg-brand-bg">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modal-category" class="shrink-0 px-2.5 py-0.5 rounded-md bg-blue-50 text-brand-accent text-xs font-semibold"></span>
+          <h3 id="modal-title" class="text-sm sm:text-base font-bold text-brand-dark truncate"></h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeModal()"
+          class="p-1.5 rounded-lg text-brand-muted hover:text-brand-dark hover:bg-slate-200/70 transition-colors cursor-pointer"
+          aria-label="닫기"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 16:9 유튜브 임베드 플레이어 -->
+      <div class="relative w-full pt-[56.25%] bg-black">
+        <iframe
+          id="modal-iframe"
+          class="absolute inset-0 w-full h-full"
+          src=""
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- 모달 하단 상세 정보 -->
+      <div class="p-5 sm:p-6 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <p id="modal-role" class="text-xs font-semibold text-brand-accent"></p>
+          <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+        <a
+          id="modal-youtube-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-brand-border text-xs sm:text-sm font-semibold text-brand-dark hover:bg-brand-bg transition-colors"
+        >
+          <span>YouTube에서 보기</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       6. 토스트 알림 메시지 (복사 완료 피드백)
+  ================================================================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-brand-dark text-white text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    복사되었습니다.
+  </div>
+
+  <!-- =================================================================
+       7. JavaScript 데이터 및 인터랙션 로직
+  ================================================================== -->
+  <script>
+    /**
+     * [포트폴리오 영상 데이터 목록]
+     * 추후 새로운 영상을 추가할 때는 아래 배열에 같은 형식으로 객체를 추가하시면 됩니다.
+     * youtubeUrl만 넣어도 자동으로 영상 ID를 추출해 썸네일을 불러옵니다.
+     */
+    const portfolioData = [
+      {
+        id: 1,
+        title: "크루즈 아키톤 해커톤 행사 영상",
+        youtubeUrl: "https://youtu.be/I5JQuUter3U?si=vHBaPW0PIHAVvUT1",
+        category: "행사·홍보",
+        role: "기획 · 촬영 · 편집 (전 과정 단독 수행)",
+        description: "건축학부 주관 해커톤 프로그램의 준비 과정부터 열띤 현장 스케치, 참가자들의 몰입하는 순간까지 생생하게 담아낸 스케치 영상입니다."
+      },
+      {
+        id: 2,
+        title: "전공체험 미디어커뮤니케이션학부편 영상",
+        youtubeUrl: "https://youtu.be/llFWwBI4i6c?si=L-BvAXSE_LGhLskG",
+        category: "행사·홍보",
+        role: "촬영 · 편집",
+        description: "미디어커뮤니케이션학부의 실제 수업 환경과 실습 현장을 예비 신입생들의 눈높이에 맞춰 친근하고 명확하게 소개한 학과 홍보 영상입니다."
+      },
+      {
+        id: 3,
+        title: "가족을 찾습니다 (다큐멘터리제작론_기말프로젝트)",
+        youtubeUrl: "https://youtu.be/sQR40Ewzn98",
+        category: "다큐멘터리",
+        role: "연출 · 촬영 · 편집",
+        description: "화려한 기교보다 인물의 진솔한 인터뷰와 일상의 시선에 집중하여 가족의 의미를 되새겨 본 휴먼 다큐멘터리 프로젝트입니다."
+      },
+      {
+        id: 4,
+        title: "전공체험_경영학과 편",
+        youtubeUrl: "https://youtu.be/fSTF72hJ33A",
+        category: "행사·홍보",
+        role: "촬영 · 편집",
+        description: "경영학과의 커리큘럼과 학과 분위기를 인터뷰와 다양한 인서트(B-roll) 컷으로 구성해 정보 전달력을 높인 전공 체험 안내 영상입니다."
+      },
+      {
+        id: 5,
+        title: "직관가는 길 (2025 KOSAC 대학생 광고대회 영상콘텐츠챌린지)",
+        youtubeUrl: "https://youtu.be/XrDLt23qmcI",
+        category: "공모전·AI",
+        role: "기획 · 촬영 · 편집",
+        description: "스포츠 직관을 떠나는 설렘과 현장 에너지를 감각적인 컷 호흡과 속도감 있는 전개로 풀어낸 2025 KOSAC 출품작입니다."
+      },
+      {
+        id: 6,
+        title: "우당탕탕 당근이의 탐정일지 (AI영상디자인_기말프로젝트)",
+        youtubeUrl: "https://youtu.be/2UxQzg2dcHg",
+        category: "공모전·AI",
+        role: "AI 프롬프트 기획 · 영상 생성 · 편집",
+        description: "생성형 AI 이미지·영상 툴을 활용해 캐릭터 일관성과 스토리텔링을 구현한 AI 영상 디자인 프로젝트입니다."
+      }
+    ];
+
+    /**
+     * 유튜브 URL에서 고유 Video ID(11자리)를 추출하는 유틸리티 함수
+     */
+    function extractYouTubeId(url) {
+      const regExp = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([^&?\/\s]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    /**
+     * 비디오 카드 그리드 렌더링 함수
+     */
+    function renderVideos(filterCategory = "all") {
+      const grid = document.getElementById("video-grid");
+      grid.innerHTML = "";
+
+      const filtered = filterCategory === "all"
+        ? portfolioData
+        : portfolioData.filter(item => item.category === filterCategory);
+
+      filtered.forEach(item => {
+        const videoId = extractYouTubeId(item.youtubeUrl);
+        // 최고화질 썸네일 URL (로드 실패 시 onerror에서 hqdefault.jpg로 자동 대체)
+        const maxResThumb = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+        const fallbackThumb = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+
+        const card = document.createElement("article");
+        card.className = "video-card group bg-white rounded-2xl border border-brand-border overflow-hidden flex flex-col justify-between hover:shadow-lg hover:border-slate-300 transition-all duration-300 cursor-pointer";
+        card.onclick = () => openModal(item, videoId);
+
+        card.innerHTML = `
+          <div>
+            <!-- 16:9 썸네일 영역 -->
+            <div class="relative w-full pt-[56.25%] bg-slate-100 overflow-hidden border-b border-brand-border">
+              <img
+                src="${maxResThumb}"
+                alt="${item.title}"
+                onerror="this.onerror=null; this.src='${fallbackThumb}';"
+                class="thumb-img absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
+              <!-- 재생 버튼 오버레이 -->
+              <div class="absolute inset-0 bg-black/15 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-white/95 text-brand-dark flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                  <svg class="w-5 h-5 ml-0.5 text-brand-dark" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <!-- 카테고리 뱃지 -->
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/95 backdrop-blur-xs text-xs font-semibold text-brand-dark shadow-2xs">
+                ${item.category}
+              </span>
+            </div>
+
+            <!-- 텍스트 정보 영역 -->
+            <div class="p-5">
+              <h3 class="text-base sm:text-lg font-bold text-brand-dark leading-snug mb-2 group-hover:text-brand-accent transition-colors line-clamp-2">
+                ${item.title}
+              </h3>
+              <p class="text-sm text-brand-muted leading-relaxed line-clamp-3">
+                ${item.description}
+              </p>
+            </div>
+          </div>
+
+          <!-- 하단 역할(Role) 푸터 -->
+          <div class="px-5 py-3.5 bg-brand-bg/60 border-t border-brand-border flex items-center justify-between text-xs">
+            <span class="font-medium text-slate-600 truncate">${item.role}</span>
+            <span class="text-brand-accent font-semibold shrink-0 ml-2 group-hover:translate-x-0.5 transition-transform">재생 →</span>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * 카테고리 필터 버튼 이벤트 바인딩
+     */
+    function setupFilters() {
+      const buttons = document.querySelectorAll(".filter-btn");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          // 활성 스타일 초기화
+          buttons.forEach(b => {
+            b.classList.remove("bg-brand-dark", "text-white");
+            b.classList.add("bg-brand-bg", "text-brand-muted", "border", "border-brand-border");
+          });
+          // 클릭된 버튼 활성화
+          btn.classList.remove("bg-brand-bg", "text-brand-muted", "border", "border-brand-border");
+          btn.classList.add("bg-brand-dark", "text-white");
+
+          const category = btn.getAttribute("data-filter");
+          renderVideos(category);
+        });
+      });
+    }
+
+    /**
+     * 비디오 재생 모달 열기
+     */
+    function openModal(item, videoId) {
+      const modal = document.getElementById("video-modal");
+      const iframe = document.getElementById("modal-iframe");
+
+      document.getElementById("modal-category").textContent = item.category;
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-role").textContent = `담당 역할: ${item.role}`;
+      document.getElementById("modal-desc").textContent = item.description;
+      document.getElementById("modal-youtube-link").href = item.youtubeUrl;
+
+      // 유튜브 자동재생 임베드 URL 설정
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden"; // 배경 스크롤 방지
+    }
+
+    /**
+     * 비디오 재생 모달 닫기 및 영상 정지
+     */
+    function closeModal() {
+      const modal = document.getElementById("video-modal");
+      const iframe = document.getElementById("modal-iframe");
+
+      iframe.src = ""; // 영상 정지
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // 모달 배경 클릭 시 닫기
+    document.getElementById("video-modal").addEventListener("click", closeModal);
+
+    // ESC 키 누를 시 모달 닫기
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    /**
+     * 클립보드 복사 및 토스트 알림 표시
+     */
+    function copyText(text, message) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast(message);
+      } catch (err) {
+        showToast("복사에 실패했습니다. 직접 선택해 복사해 주세요.");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    // 페이지 로드 시 초기화
+    window.addEventListener("DOMContentLoaded", () => {
+      renderVideos("all");
+      setupFilters();
+    });
+  </script>
+</body>
+</html>
