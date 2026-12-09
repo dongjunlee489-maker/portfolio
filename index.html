@@ -7,9 +7,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
       background-color: #FAFAFA;
@@ -42,20 +39,21 @@
             이동준
           </h1>
           <p class="text-lg md:text-xl text-zinc-600 leading-relaxed font-normal">
-            현장의 흐름을 읽고 사람의 이야기를 담백하게 기록합니다. 행사 스케치부터 다큐멘터리, 인터뷰·바이럴 릴스, 보도사진 촬영까지 편집과 발행을 전제로 한 안정적인 촬영과 명확한 컷 구성에 집중합니다.
+            현장의 흐름을 읽고 사람의 이야기를 담백하게 기록합니다.<br class="hidden sm:inline" />
+            행사 스케치부터 인터뷰, 다큐멘터리, AI·공모전 콘텐츠까지 편집을 전제로 한 안정적인 촬영과 명확한 구성에 집중합니다.
           </p>
         </div>
 
         <!-- Contact Buttons -->
         <div class="flex flex-wrap items-center gap-3">
-          <button type="button" onclick="copyText('jun0260244@naver.com', '이메일 주소가 복사되었습니다.')"
+          <button onclick="copyText('jun0260244@naver.com', '이메일 주소가 복사되었습니다.')"
             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
             jun0260244@naver.com
           </button>
-          <button type="button" onclick="copyText('010-2071-7181', '연락처가 복사되었습니다.')"
+          <button onclick="copyText('010-2071-7181', '연락처가 복사되었습니다.')"
             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-zinc-300 text-zinc-700 text-sm font-medium hover:bg-zinc-50 transition cursor-pointer">
             <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
@@ -67,21 +65,11 @@
     </div>
   </header>
 
-  <!-- Sticky Quick Navigation Bar -->
-  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-zinc-200/80">
-    <div class="max-w-6xl mx-auto px-6 h-14 flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar text-sm font-medium text-zinc-600">
-      <a href="#videos" class="shrink-0 hover:text-zinc-950 transition-colors py-1">영상 포트폴리오 (10)</a>
-      <a href="#press" class="shrink-0 hover:text-zinc-950 transition-colors py-1">언론 보도사진 (3)</a>
-      <a href="#awards" class="shrink-0 hover:text-zinc-950 transition-colors py-1">수상 및 입선 (2)</a>
-      <a href="#sns" class="shrink-0 hover:text-zinc-950 transition-colors py-1">SNS 릴스·사진 (13)</a>
-    </div>
-  </nav>
-
   <!-- Main Content -->
   <main class="max-w-6xl mx-auto px-6 py-12 md:py-16 space-y-20">
 
-    <!-- Section 1: Video Projects (10 YouTube Videos) -->
-    <section id="videos" class="scroll-mt-20">
+    <!-- Section 1: Video Portfolio -->
+    <section>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
         <div>
           <h2 class="text-2xl font-bold text-zinc-900 tracking-tight">Video Projects</h2>
@@ -90,32 +78,33 @@
 
         <!-- Category Filter Tabs -->
         <div id="video-filter-tabs" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="video-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white transition cursor-pointer">전체 (10)</button>
-          <button type="button" data-filter="event" class="video-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">행사·인터뷰 (3)</button>
-          <button type="button" data-filter="promo" class="video-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">전공체험·홍보 (4)</button>
-          <button type="button" data-filter="creative" class="video-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">다큐·공모전·AI (3)</button>
+          <button data-filter="all" class="v-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white transition cursor-pointer">전체 (10)</button>
+          <button data-filter="event" class="v-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">행사·전공체험</button>
+          <button data-filter="interview" class="v-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">인터뷰</button>
+          <button data-filter="docu" class="v-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">다큐멘터리</button>
+          <button data-filter="contest" class="v-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">공모전·AI</button>
         </div>
       </div>
 
-      <!-- Portfolio Grid -->
-      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      <!-- Video Grid -->
+      <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
     </section>
 
-    <!-- Section 2: Press & Media Coverage (언론 보도사진 채택 이력 - 3 cards) -->
-    <section id="press" class="pt-12 border-t border-zinc-200/80 scroll-mt-20">
+    <!-- Section 2: Press Photography -->
+    <section class="pt-4 border-t border-zinc-200/80">
       <div class="mb-8">
-        <h2 class="text-2xl font-bold text-zinc-900 tracking-tight">Press & Media Coverage</h2>
-        <p class="text-sm text-zinc-500 mt-1">직접 촬영한 현장 사진이 주요 일간지 및 지역 언론 보도자료로 채택·게재된 내역입니다.</p>
+        <h2 class="text-2xl font-bold text-zinc-900 tracking-tight">Press Photography</h2>
+        <p class="text-sm text-zinc-500 mt-1">언론사 보도자료로 채택·게재된 현장 촬영 사진입니다.</p>
       </div>
 
       <div id="press-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- Section 3: Awards & Honors (수상 및 입선 이력 - 2 cards) -->
-    <section id="awards" class="pt-12 border-t border-zinc-200/80 scroll-mt-20">
+    <!-- Section 3: Awards & Honors -->
+    <section class="pt-4 border-t border-zinc-200/80">
       <div class="mb-8">
         <h2 class="text-2xl font-bold text-zinc-900 tracking-tight">Awards & Honors</h2>
-        <p class="text-sm text-zinc-500 mt-1">공모전 수상 및 사진 입선 이력입니다.</p>
+        <p class="text-sm text-zinc-500 mt-1">공모전 수상 및 사진 입선·언론 보도 이력입니다.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -143,7 +132,7 @@
           </div>
         </div>
 
-        <!-- Award 2: 사진공모전 입선작 -->
+        <!-- Award 2: 사진공모전 입선작 + 더팩트 기사 -->
         <div class="bg-white rounded-xl border border-zinc-200/90 p-6 card-hover flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
@@ -152,15 +141,15 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                사진공모전 입선
+                사진공모전 입선 · 언론 보도
               </span>
-              <span class="text-xs font-medium text-zinc-400">더팩트(THE FACT)</span>
+              <span class="text-xs font-medium text-zinc-400">더팩트 (THE FACT)</span>
             </div>
             <h3 class="text-base font-bold text-zinc-900 mb-2">
-              더팩트 비주얼팩트 사진공모전 입선작 「겨울비」
+              더팩트 사진공모전 입선작 「겨울비」
             </h3>
             <p class="text-sm text-zinc-600 leading-relaxed">
-              더팩트(THE FACT) 비주얼팩트 사진공모전에 출품한 작품 「이동준 - 겨울비」가 입선작으로 선정되어 온라인 갤러리 전시 및 수상 보도에 소개되었습니다.
+              더팩트(THE FACT) 비주얼팩트 사진공모전에 출품한 작품 「이동준 - 겨울비」가 입선작으로 선정되어 온라인 갤러리 전시 및 수상 기사에 게재되었습니다.
             </p>
           </div>
           <div class="mt-4 pt-3 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -183,23 +172,22 @@
       </div>
     </section>
 
-    <!-- Section 4: SNS Reels & Campus Photo Archive (13 Instagram items) -->
-    <section id="sns" class="pt-12 border-t border-zinc-200/80 scroll-mt-20">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+    <!-- Section 4: SNS Reels & Photo Archive -->
+    <section class="pt-4 border-t border-zinc-200/80">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h2 class="text-2xl font-bold text-zinc-900 tracking-tight">SNS Reels & Campus Photo Archive</h2>
-          <p class="text-sm text-zinc-500 mt-1">대학 홍보팀·온라인 홍보대사 및 팀 프로젝트를 통해 기획·촬영·발행한 인스타그램 릴스 및 현장 스케치 아카이브입니다.</p>
+          <h2 class="text-2xl font-bold text-zinc-900 tracking-tight">SNS Reels & Photo Archive</h2>
+          <p class="text-sm text-zinc-500 mt-1">공식 인스타그램 채널에 발행된 바이럴 릴스 및 행사·스냅 촬영 아카이브입니다. (2:1 썸네일 비율 적용)</p>
         </div>
 
-        <!-- SNS Category Filter Tabs -->
+        <!-- SNS Filter Tabs -->
         <div id="sns-filter-tabs" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="sns-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white transition cursor-pointer">전체 (13)</button>
-          <button type="button" data-filter="reels" class="sns-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">바이럴·홍보 릴스 (3)</button>
-          <button type="button" data-filter="photo" class="sns-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">캠퍼스·행사 스냅 (10)</button>
+          <button data-filter="all" class="s-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-white transition cursor-pointer">전체 (13)</button>
+          <button data-filter="reels" class="s-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">바이럴·홍보 릴스 (3)</button>
+          <button data-filter="photo" class="s-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-100 transition cursor-pointer">캠퍼스·행사 스냅 (10)</button>
         </div>
       </div>
 
-      <!-- SNS Cards Grid -->
       <div id="sns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
@@ -215,27 +203,24 @@
 
   <!-- Video Modal -->
   <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4 sm:p-6">
-    <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
-      <!-- Modal Header -->
+    <div class="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-100">
         <div>
           <span id="modal-category" class="text-xs font-semibold text-zinc-400 uppercase tracking-wider"></span>
           <h3 id="modal-title" class="text-base sm:text-lg font-bold text-zinc-900 mt-0.5"></h3>
         </div>
-        <button type="button" onclick="closeModal()" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-800 hover:bg-zinc-100 transition cursor-pointer" aria-label="닫기">
+        <button onclick="closeModal()" class="p-2 rounded-lg text-zinc-400 hover:text-zinc-800 hover:bg-zinc-100 transition cursor-pointer" aria-label="닫기">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
-      <!-- 16:9 Responsive YouTube Embed -->
       <div class="relative w-full pt-[56.25%] bg-black">
         <iframe id="modal-iframe" class="absolute inset-0 w-full h-full" src="" title="YouTube video player" frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
 
-      <!-- Modal Description -->
       <div class="px-6 py-4 bg-zinc-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p id="modal-desc" class="text-sm text-zinc-600 leading-relaxed"></p>
         <a id="modal-youtube-link" href="#" target="_blank" rel="noopener noreferrer"
@@ -253,59 +238,59 @@
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-900 text-white text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   <script>
-    // 1. Video Portfolio Data (10 items)
-    const portfolioData = [
+    // 1. YouTube Video Data
+    const videoData = [
       {
         title: "크루즈 아키톤 해커톤 행사 영상",
         category: "event",
         categoryLabel: "행사 스케치 · 총괄 제작",
-        role: "기획 · 촬영 · 편집 100%",
+        role: "기획 · 현장 촬영 · 편집",
         url: "https://youtu.be/I5JQuUter3U?si=vHBaPW0PIHAVvUT1",
-        description: "건축학부 주최 해커톤 프로그램의 사전 준비부터 현장 스케치 촬영, 최종 편집 납품까지 전 과정을 단독으로 진행한 행사 기록 영상입니다."
+        description: "건축학부 주최 해커톤 프로그램의 사전 준비부터 현장 스케치 촬영, 최종 편집 납품까지 전 과정을 도맡아 제작한 행사 기록 영상입니다."
       },
       {
-        title: "2026학년도 입학식 축사 — 문성제 총장 인터뷰",
+        title: "[진로탐색, 딱대!] Ep 2. 경영학과 전공체험",
         category: "event",
-        categoryLabel: "대학 공식 · 인터뷰 촬영",
-        role: "촬영",
-        url: "https://www.youtube.com/watch?v=dzPR-J7Y_HE",
-        description: "선문대학교 공식 유튜브에 게재된 2026학년도 입학식 문성제 총장 인터뷰 및 축사 영상 촬영을 담당했습니다."
-      },
-      {
-        title: "2026학년도 입학식 축사 — 문연아 이사장 인터뷰",
-        category: "event",
-        categoryLabel: "대학 공식 · 인터뷰 촬영",
-        role: "촬영",
-        url: "https://www.youtube.com/watch?v=NyadBp21HI4",
-        description: "선문대학교 공식 유튜브에 게재된 2026학년도 입학식 문연아 이사장 인터뷰 및 축사 영상 촬영을 담당했습니다."
-      },
-      {
-        title: "[진로탐색, 딱대!] Ep.2 경영학과 전공체험",
-        category: "promo",
-        categoryLabel: "입학팀 공식 · 전공체험",
+        categoryLabel: "입학팀 전공체험 콘텐츠",
         role: "촬영 100% (외주 편집)",
         url: "https://www.youtube.com/watch?v=SBRfaDVr_gY",
-        description: "선문대학교 입학팀 공식 진로탐색 콘텐츠로, 현장 촬영 100%를 전담하여 생동감 있는 강의실 및 인터뷰 소스를 확보했습니다. (편집: 외주 업체)"
+        description: "선문대 입학팀 공식 유튜브 전공체험 시리즈 경영학과 편으로, 현장 메인 촬영 100%를 전담해 수업·인터뷰 소스를 확보했습니다."
       },
       {
-        title: "[진로탐색, 딱대!] Ep.3 컴퓨터공학부 전공체험",
-        category: "promo",
-        categoryLabel: "입학팀 공식 · 전공체험",
+        title: "[진로탐색, 딱대!] Ep 3. 컴퓨터공학부 전공체험",
+        category: "event",
+        categoryLabel: "입학팀 전공체험 콘텐츠",
         role: "촬영 100% (외주 편집)",
         url: "https://www.youtube.com/watch?v=i9wHqCnn4tA",
-        description: "선문대학교 입학팀 공식 진로탐색 콘텐츠의 컴퓨터공학부 편으로, 현장 촬영 100%를 단독 수행했습니다. (편집: 외주 업체)"
+        description: "선문대 입학팀 공식 유튜브 전공체험 시리즈 컴퓨터공학부 편으로, 강의실 실습과 교수·재학생 인터뷰 촬영 100%를 담당했습니다."
+      },
+      {
+        title: "문성제 총장 2026학년도 입학식 축사 인터뷰",
+        category: "interview",
+        categoryLabel: "공식 인터뷰 · 행사",
+        role: "촬영",
+        url: "https://www.youtube.com/watch?v=dzPR-J7Y_HE",
+        description: "2026학년도 입학식을 맞아 신입생들에게 전하는 총장님 공식 메시지 영상 촬영을 담당했습니다."
+      },
+      {
+        title: "문연아 이사장 2026학년도 입학식 축사 인터뷰",
+        category: "interview",
+        categoryLabel: "공식 인터뷰 · 행사",
+        role: "촬영",
+        url: "https://www.youtube.com/watch?v=NyadBp21HI4",
+        description: "2026학년도 새내기들에게 전하는 이사장님 환영 메시지 공식 인터뷰 영상 촬영을 진행했습니다."
       },
       {
         title: "전공체험 미디어커뮤니케이션학부편",
-        category: "promo",
+        category: "event",
         categoryLabel: "홍보 · 안내 콘텐츠",
         role: "촬영 · 편집",
         url: "https://youtu.be/llFWwBI4i6c?si=L-BvAXSE_LGhLskG",
         description: "미디어커뮤니케이션학부의 교육 과정과 실습 환경을 예비 대학생들의 눈높이에 맞춰 알기 쉽게 소개한 전공체험 홍보 영상입니다."
       },
       {
-        title: "전공체험 경영학과 편 (자체 제작)",
-        category: "promo",
+        title: "전공체험 경영학과 편 (홍보팀)",
+        category: "event",
         categoryLabel: "홍보 · 안내 콘텐츠",
         role: "촬영 · 편집",
         url: "https://youtu.be/fSTF72hJ33A",
@@ -313,7 +298,7 @@
       },
       {
         title: "가족을 찾습니다",
-        category: "creative",
+        category: "docu",
         categoryLabel: "다큐멘터리 · 기말 프로젝트",
         role: "연출 · 촬영 · 편집",
         url: "https://youtu.be/sQR40Ewzn98",
@@ -321,7 +306,7 @@
       },
       {
         title: "직관가는 길",
-        category: "creative",
+        category: "contest",
         categoryLabel: "공모전 출품작 · 2025 KOSAC",
         role: "기획 · 촬영 · 편집",
         url: "https://youtu.be/XrDLt23qmcI",
@@ -329,144 +314,163 @@
       },
       {
         title: "우당탕탕 당근이의 탐정일지",
-        category: "creative",
+        category: "contest",
         categoryLabel: "AI 영상 디자인 · 기말 프로젝트",
-        role: "AI 소스 생성 · 구성 · 편집",
+        role: "AI 소스 생성 · 스토리 구성 · 편집",
         url: "https://youtu.be/2UxQzg2dcHg",
         description: "생성형 AI 툴을 활용해 캐릭터와 장면을 구현하고, 스토리에 맞춰 리듬감 있게 편집한 AI 영상 디자인 기말 프로젝트 작품입니다."
       }
     ];
 
-    // 2. Press & Media Coverage Data (3 items)
+    // 2. Press Photography Data (가로 사진 비율 유지 + 2:1 카드 통일)
     const pressData = [
       {
-        outlet: "서울신문",
-        date: "2026.03.16",
-        title: "대학 주요 행사 현장 보도사진 게재",
-        description: "대학 홍보팀 활동 중 촬영한 현장 보도사진이 서울신문 교육·사회면 기사에 공식 보도사진으로 채택되었습니다.",
-        url: "https://www.seoul.co.kr/news/society/education-news/2026/03/16/20260316500267?wlog_tag3=naver"
-      },
-      {
-        outlet: "대전일보",
-        date: "2026",
-        title: "크루즈아키톤해커톤 행사 보도사진 게재",
-        description: "건축학부 주최 크루즈 아키톤 해커톤 현장에서 직접 촬영한 스케치 사진이 대전일보 공식 보도사진으로 실렸습니다.",
-        url: "https://www.daejonilbo.com/news/articleView.html?idxno=2265895"
-      },
-      {
-        outlet: "세계일보",
+        press: "세계일보",
         date: "2024.10.30",
-        title: "교내 행사 공식 보도사진 게재",
-        description: "현장의 핵심 순간을 포착해 촬영한 보도용 사진이 세계일보 기사에 공식 보도사진으로 채택·게재되었습니다.",
-        url: "https://www.segye.com/newsView/20241030510065?OutUrl=naver"
+        title: "2024 주산학 글로컬 job페스티벌 보도사진",
+        url: "https://www.segye.com/newsView/20241030510065?OutUrl=naver",
+        thumb: "./press__3.jpg",
+        thumbPosition: "center 32%",
+        description: "취업박람회 현장에서 참가 학생들이 기업 부스 정보를 살펴보는 모습을 담아 언론 보도자료 사진으로 채택·게재되었습니다."
+      },
+      {
+        press: "대전일보",
+        date: "2026.03",
+        title: "크루즈 아키톤 해커톤 행사 보도사진",
+        url: "https://www.daejonilbo.com/news/articleView.html?idxno=2265895",
+        thumb: "./press_4.jpg",
+        thumbPosition: "center 68%",
+        description: "충남 소통협력공간 아우름에서 열린 크루즈 아키톤 해커톤 현장의 핵심 장면과 단체 모습을 촬영해 대전일보 기사에 게재되었습니다."
+      },
+      {
+        press: "서울신문",
+        date: "2026.03.16",
+        title: "지역대학연합 도시혁신 사업 발대식 보도사진",
+        url: "https://www.seoul.co.kr/news/society/education-news/2026/03/16/20260316500267?wlog_tag3=naver",
+        thumb: "./press_2.jpg",
+        thumbPosition: "center 55%",
+        description: "지역대학연합 도시혁신 공간설계 정책 아이디어 콘텐츠 기획 사업 발대식 및 협약식 현장을 기록해 서울신문 교육·사회면에 게재되었습니다."
       }
     ];
 
-    // 3. SNS Reels & Campus Photo Archive Data (13 items)
+    // 3. SNS Reels & Photo Data (가로 2 : 세로 1 비율 / 세로 사진 위아래 20% 내외 스마트 크롭)
     const snsData = [
       {
-        type: "reels",
-        badge: "Reels · 바이럴 릴스",
-        role: "기획 · 촬영 · 편집",
         title: "코나킹 신메뉴 바이럴 릴스",
-        description: "신메뉴의 특징과 매력을 트렌디한 컷 전환과 짧은 호흡으로 담아낸 바이럴 숏폼 릴스 콘텐츠입니다.",
-        url: "https://www.instagram.com/reel/Dbo-PPrRCzT/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        category: "reels",
+        typeLabel: "바이럴 릴스",
+        url: "https://www.instagram.com/reel/Dbo-PPrRCzT/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+        thumb: "./reels_1.jpg",
+        thumbPosition: "center 40%",
+        description: "교내 카페 코나킹의 신메뉴를 트렌디한 호흡과 구도로 담아낸 바이럴 숏폼 릴스입니다."
       },
       {
-        type: "reels",
-        badge: "Reels · 입시 홍보",
-        role: "기획 · 촬영 · 편집",
         title: "2027 선문대 수시모집 홍보 바이럴 릴스",
-        description: "수험생 타깃의 주목도를 높이기 위해 유쾌한 기획과 빠른 템포로 제작한 2027학년도 수시모집 홍보 릴스입니다.",
-        url: "https://www.instagram.com/p/DcczS73xjdX/"
+        category: "reels",
+        typeLabel: "입시 홍보 릴스",
+        url: "https://www.instagram.com/p/DcczS73xjdX/",
+        thumb: "./reels_2.jpg",
+        thumbPosition: "center 40%",
+        description: "수험생들의 시선을 사로잡는 기획과 템포로 제작한 2027학년도 수시모집 홍보 바이럴 콘텐츠입니다."
       },
       {
-        type: "reels",
-        badge: "Reels · 홍보 영상",
-        role: "촬영 · 편집",
         title: "졸업인형 홍보 영상",
-        description: "졸업 시즌 기념 굿즈(졸업인형)의 디테일과 캠퍼스 분위기를 감각적으로 담아낸 숏폼 홍보 영상입니다.",
-        url: "https://www.instagram.com/reel/DUaEkn2EltG/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA=="
+        category: "reels",
+        typeLabel: "굿즈 홍보 릴스",
+        url: "https://www.instagram.com/reel/DUaEkn2EltG/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==",
+        thumb: "./reels_3.jpg",
+        thumbPosition: "center 42%",
+        description: "졸업 시즌을 맞아 해달 캐릭터 졸업인형 굿즈의 매력을 직관적으로 전달한 홍보 릴스입니다."
       },
       {
-        type: "photo",
-        badge: "Photo · 홍보 스냅",
-        role: "사진 촬영",
-        title: "2026 벚꽃 축제 홍보 사진 촬영",
-        description: "2026년 봄 캠퍼스 벚꽃 축제 시즌을 맞아 공식 SNS 홍보용 스냅 사진을 촬영했습니다.",
-        url: "https://www.instagram.com/p/DW3UdYBGKzK/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
-      },
-      {
-        type: "photo",
-        badge: "Photo · 행사 스케치",
-        role: "사진 촬영",
-        title: "2026 동아리 홍보제 사진 촬영",
-        description: "신학기 동아리 홍보제 현장의 활기찬 부스 운영과 학생들의 모습을 생생하게 기록했습니다.",
-        url: "https://www.instagram.com/p/DWAtTmbIHZ-/?img_index=1"
-      },
-      {
-        type: "photo",
-        badge: "Photo · 행사 스케치",
-        role: "사진 촬영",
-        title: "2025 후기 학위수여식 사진 촬영",
-        description: "졸업생들과 가족들의 뜻깊은 순간을 담은 2025학년도 후기 학위수여식 현장 스케치 사진입니다.",
-        url: "https://www.instagram.com/p/DUrvPH5knqB/?img_index=1"
-      },
-      {
-        type: "photo",
-        badge: "Photo · 행사 스케치",
-        role: "사진 촬영 (일부 참여)",
-        title: "글로컬 페스티벌 현장 촬영",
-        description: "글로컬 페스티벌 주요 프로그램과 현장 분위기를 기록한 공식 SNS 스케치 촬영(일부 참여)입니다.",
-        url: "https://www.instagram.com/p/DQqmiD0khnL/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
-      },
-      {
-        type: "photo",
-        badge: "Photo · 캠퍼스 스냅",
-        role: "사진 촬영",
-        title: "선문대 여름 편 사진 촬영",
-        description: "푸른 여름 계절감이 돋보이는 캠퍼스 풍경과 일상을 담아낸 계절 기획 사진 콘텐츠입니다.",
-        url: "https://www.instagram.com/p/DNMmarFhz0M/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
-      },
-      {
-        type: "photo",
-        badge: "Photo · 인물 스냅",
-        role: "사진 촬영",
         title: "여름 포토존(능소화) 인물 사진 촬영",
-        description: "캠퍼스 능소화 포토존을 배경으로 자연광을 활용해 촬영한 여름 시즌 인물 스냅 화보입니다.",
-        url: "https://www.instagram.com/p/Da1U_3_k74a/?img_index=1"
+        category: "photo",
+        typeLabel: "인물 스냅",
+        url: "https://www.instagram.com/p/Da1U_3_k74a/?img_index=1",
+        thumb: "./insta_1.jpg",
+        thumbPosition: "center 45%",
+        description: "여름철 교내 능소화 포토존을 배경으로 자연스러운 인물 표정과 색감을 담아낸 홍보 스냅입니다."
       },
       {
-        type: "photo",
-        badge: "Photo · 행사 스케치",
-        role: "사진 촬영 (일부 참여)",
-        title: "2025 전공박람회 사진 촬영",
-        description: "학과별 상담 부스와 전공 체험 현장을 기록한 2025 전공박람회 스케치 촬영(일부 참여)입니다.",
-        url: "https://www.instagram.com/p/DJlQ2fYpR0L/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        title: "2026 벚꽃 축제 홍보 사진 촬영",
+        category: "photo",
+        typeLabel: "시즌 홍보 사진",
+        url: "https://www.instagram.com/p/DW3UdYBGKzK/?utm_source=ig_web_copy_link&jplx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+        thumb: "./insta_2.jpg",
+        thumbPosition: "center 45%",
+        description: "2026년 봄 벚꽃 시즌 캠퍼스 분위기와 학생들의 활기찬 모습을 담은 공식 홍보 사진입니다."
       },
       {
-        type: "photo",
-        badge: "Photo · 행사 스케치",
-        role: "사진 촬영",
-        title: "2025 벚꽃축제 현장 스케치",
-        description: "2025년 봄 벚꽃축제 기간 캠퍼스를 찾은 학생들과 방문객들의 현장 표정을 담은 스케치 사진입니다.",
-        url: "https://www.instagram.com/p/DII_oqOpKY1/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        title: "2026 동아리 홍보제 사진 촬영",
+        category: "photo",
+        typeLabel: "교내 행사 스냅",
+        url: "https://www.instagram.com/p/DWAtTmbIHZ-/?img_index=1",
+        thumb: "./insta_3.jpg",
+        thumbPosition: "center 45%",
+        description: "동아리 홍보제 부스 운영과 학생들의 생동감 넘치는 현장 분위기를 기록한 행사 스케치입니다."
       },
       {
-        type: "photo",
-        badge: "Photo · 체육대회 스케치",
-        role: "사진 촬영",
+        title: "2025 후기 학위수여식 사진 촬영",
+        category: "photo",
+        typeLabel: "학위수여식 스케치",
+        url: "https://www.instagram.com/p/DUrvPH5knqB/?img_index=1",
+        thumb: "./insta_4.jpg",
+        thumbPosition: "center 45%",
+        description: "졸업생들과 가족들의 축하 순간을 따뜻하고 선명한 구도로 담아낸 학위수여식 현장 사진입니다."
+      },
+      {
+        title: "2025 전공박람회 사진 촬영 (일부분)",
+        category: "photo",
+        typeLabel: "행사 스케치",
+        url: "https://www.instagram.com/p/DJlQ2fYpR0L/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+        thumb: "./insta_5.jpg",
+        thumbPosition: "center 45%",
+        description: "전공박람회 상담 현장과 참여 학생들의 진지한 모습을 기록한 현장 스케치 사진입니다."
+      },
+      {
+        title: "글로컬 페스티벌 현장 촬영 (일부분)",
+        category: "photo",
+        typeLabel: "축제 현장 스케치",
+        url: "https://www.instagram.com/p/DQqmiD0khnL/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+        thumb: "./insta_6.jpg",
+        thumbPosition: "center 45%",
+        description: "글로컬 페스티벌의 다채로운 무대와 관람객들의 호응을 현장감 있게 포착한 스케치입니다."
+      },
+      {
+        title: "선문대 여름 편 사진 촬영",
+        category: "photo",
+        typeLabel: "캠퍼스 풍경·스냅",
+        url: "https://www.instagram.com/p/DNMmarFhz0M/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+        thumb: "./insta_8.jpg",
+        thumbPosition: "center 48%",
+        description: "여름의 푸른 하늘과 배롱나무, 본관 건축물이 어우러진 캠퍼스 계절 스냅 콘텐츠입니다."
+      },
+      {
+        title: "2024 주산학 글로컬 job페스티벌 현장 스케치",
+        category: "photo",
+        typeLabel: "박람회 현장 스케치",
+        url: "https://www.instagram.com/p/DBsp2b5zl-F/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+        thumb: "./insta_9.jpg",
+        thumbPosition: "center 32%",
+        description: "주산학 글로컬 job페스티벌의 부스 운영 및 기업-학생 간 현장 소통 장면을 담은 스케치입니다."
+      },
+      {
         title: "해달컵 체육대회 스케치 촬영",
-        description: "해달컵 체육대회 경기 장면과 응원 열기를 역동적인 구도로 포착한 행사 스케치 사진입니다.",
-        url: "https://www.instagram.com/p/DCTjPE2TFzl/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        category: "photo",
+        typeLabel: "체육대회 스케치",
+        url: "https://www.instagram.com/p/DCTjPE2TFzl/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+        thumb: "./insta_10.jpg",
+        thumbPosition: "center 56%",
+        description: "해달컵 체육대회 현장의 에너지와 학우들이 함께 어울리는 생생한 순간을 기록했습니다."
       },
       {
-        type: "photo",
-        badge: "Photo · 행사 스케치",
-        role: "사진 촬영",
-        title: "2024 주산학 글로컬 job페스티벌 현장 스케치 촬영",
-        description: "2024 주산학 글로컬 Job페스티벌의 채용 상담 및 부대행사 현장을 기록한 공식 스케치 사진입니다.",
-        url: "https://www.instagram.com/p/DBsp2b5zl-F/?utm_source=ig_web_copy_link&knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+        title: "2025 벚꽃축제 현장 스케치",
+        category: "photo",
+        typeLabel: "축제 현장 스케치",
+        url: "https://www.instagram.com/p/DII_oqOpKY1/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
+        thumb: "./insta_11.jpg",
+        thumbPosition: "center 72%",
+        description: "2025 벚꽃축제 현장을 즐기는 학생들의 밝은 표정과 봄날의 캠퍼스 풍경을 담은 스케치입니다."
       }
     ];
 
@@ -477,12 +481,12 @@
     }
 
     // Render Video Cards
-    const videoGrid = document.getElementById("portfolio-grid");
-    function renderVideoCards(filter = "all") {
+    const videoGrid = document.getElementById("video-grid");
+    function renderVideos(filter = "all") {
       videoGrid.innerHTML = "";
       const filtered = filter === "all"
-        ? portfolioData
-        : portfolioData.filter(item => item.category === filter);
+        ? videoData
+        : videoData.filter(item => item.category === filter);
 
       filtered.forEach((item) => {
         const videoId = extractVideoId(item.url);
@@ -514,7 +518,7 @@
             <div>
               <div class="flex items-center justify-between gap-2 mb-2">
                 <span class="text-xs font-semibold text-zinc-500">${item.categoryLabel}</span>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 shrink-0">${item.role}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-700">${item.role}</span>
               </div>
               <h3 class="text-base font-bold text-zinc-900 mb-2 group-hover:text-zinc-700 transition-colors">
                 ${item.title}
@@ -529,37 +533,54 @@
       });
     }
 
-    // Render Press Cards
+    // Render Press Cards (2:1 Landscape Thumbnail)
     const pressGrid = document.getElementById("press-grid");
-    function renderPressCards() {
+    function renderPress() {
       pressGrid.innerHTML = "";
       pressData.forEach((item) => {
-        const link = document.createElement("a");
-        link.href = item.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "group bg-white rounded-xl border border-zinc-200/90 p-6 card-hover flex flex-col justify-between hover:border-zinc-400";
+        const cleanFileName = item.thumb.replace("./", "");
+        const card = document.createElement("a");
+        card.href = item.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        card.className = "group bg-white rounded-xl border border-zinc-200/90 overflow-hidden card-hover flex flex-col justify-between hover:border-zinc-400";
 
-        link.innerHTML = `
+        card.innerHTML = `
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200/70">
-                <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <div class="relative aspect-[2/1] bg-zinc-100 overflow-hidden border-b border-zinc-100">
+              <img
+                src="${item.thumb}"
+                alt="${item.title}"
+                style="object-position: ${item.thumbPosition};"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+                class="w-full h-full object-cover thumb-zoom"
+                loading="lazy"
+              />
+              <div class="hidden w-full h-full flex-col items-center justify-center bg-zinc-100 text-zinc-400 p-4 text-center">
+                <svg class="w-6 h-6 mb-1.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                 </svg>
-                ${item.outlet}
+                <span class="text-[11px] font-medium">${cleanFileName}</span>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-bold bg-white/95 text-zinc-900 shadow-xs backdrop-blur-xs">
+                ${item.press}
               </span>
-              <span class="text-xs font-medium text-zinc-400">${item.date}</span>
             </div>
-            <h3 class="text-base font-bold text-zinc-900 mb-2 group-hover:text-zinc-700 transition">
-              ${item.title}
-            </h3>
-            <p class="text-sm text-zinc-600 leading-relaxed">
-              ${item.description}
-            </p>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-medium text-zinc-400">${item.date}</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-600">보도사진 채택</span>
+              </div>
+              <h3 class="text-base font-bold text-zinc-900 mb-2 group-hover:text-zinc-700 transition">
+                ${item.title}
+              </h3>
+              <p class="text-sm text-zinc-600 leading-relaxed">
+                ${item.description}
+              </p>
+            </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
-            <span>보도사진 채택</span>
+          <div class="px-5 py-3.5 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
+            <span>촬영: 이동준</span>
             <span class="inline-flex items-center gap-1 font-semibold text-zinc-700 group-hover:text-zinc-950">
               기사 원문 보기
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -568,52 +589,63 @@
             </span>
           </div>
         `;
-        pressGrid.appendChild(link);
+        pressGrid.appendChild(card);
       });
     }
 
-    // Render SNS Cards
+    // Render SNS Cards (2:1 Thumbnail Ratio)
     const snsGrid = document.getElementById("sns-grid");
-    function renderSnsCards(filter = "all") {
+    function renderSns(filter = "all") {
       snsGrid.innerHTML = "";
       const filtered = filter === "all"
         ? snsData
-        : snsData.filter(item => item.type === filter);
+        : snsData.filter(item => item.category === filter);
 
       filtered.forEach((item) => {
-        const isReels = item.type === "reels";
-        const badgeStyle = isReels
-          ? "bg-rose-50 text-rose-700 border-rose-200/80"
-          : "bg-zinc-100 text-zinc-700 border-zinc-200/80";
-        const iconSvg = isReels
-          ? `<svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>`
-          : `<svg class="w-3.5 h-3.5 text-zinc-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`;
+        const cleanFileName = item.thumb.replace("./", "");
+        const card = document.createElement("a");
+        card.href = item.url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        card.className = "group bg-white rounded-xl border border-zinc-200/90 overflow-hidden card-hover flex flex-col justify-between hover:border-zinc-400";
 
-        const link = document.createElement("a");
-        link.href = item.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "group bg-white rounded-xl border border-zinc-200/90 p-5 card-hover flex flex-col justify-between hover:border-zinc-400";
+        const badgeStyle = item.category === "reels"
+          ? "bg-rose-50/95 text-rose-700 border border-rose-200/80"
+          : "bg-white/95 text-zinc-700 border border-zinc-200/80";
 
-        link.innerHTML = `
+        card.innerHTML = `
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold border ${badgeStyle}">
-                ${iconSvg}
-                ${item.badge}
+            <div class="relative aspect-[2/1] bg-zinc-100 overflow-hidden border-b border-zinc-100">
+              <img
+                src="${item.thumb}"
+                alt="${item.title}"
+                style="object-position: ${item.thumbPosition};"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+                class="w-full h-full object-cover thumb-zoom"
+                loading="lazy"
+              />
+              <div class="hidden w-full h-full flex-col items-center justify-center bg-zinc-100 text-zinc-400 p-4 text-center">
+                <svg class="w-6 h-6 mb-1.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span class="text-[11px] font-medium">${cleanFileName} 업로드 시 자동 표시</span>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[11px] font-semibold shadow-xs backdrop-blur-xs ${badgeStyle}">
+                ${item.typeLabel}
               </span>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 shrink-0">${item.role}</span>
             </div>
-            <h3 class="text-base font-bold text-zinc-900 mb-2 group-hover:text-zinc-700 transition">
-              ${item.title}
-            </h3>
-            <p class="text-sm text-zinc-600 leading-relaxed">
-              ${item.description}
-            </p>
+            <div class="p-5">
+              <h3 class="text-base font-bold text-zinc-900 mb-2 group-hover:text-zinc-700 transition">
+                ${item.title}
+              </h3>
+              <p class="text-sm text-zinc-600 leading-relaxed">
+                ${item.description}
+              </p>
+            </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
+          <div class="px-5 py-3 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
             <span>Instagram</span>
-            <span class="inline-flex items-center gap-1 font-semibold text-zinc-700 group-hover:text-zinc-950">
+            <span class="inline-flex items-center gap-1 font-medium text-zinc-700 group-hover:text-zinc-950">
               게시물 보기
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -621,33 +653,33 @@
             </span>
           </div>
         `;
-        snsGrid.appendChild(link);
+        snsGrid.appendChild(card);
       });
     }
 
     // Video Filter Buttons
-    document.querySelectorAll(".video-filter-btn").forEach(btn => {
+    document.querySelectorAll(".v-filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".video-filter-btn").forEach(b => {
+        document.querySelectorAll(".v-filter-btn").forEach(b => {
           b.classList.remove("bg-zinc-900", "text-white", "font-semibold");
           b.classList.add("bg-white", "border", "border-zinc-200", "text-zinc-600", "font-medium");
         });
         btn.classList.remove("bg-white", "border", "border-zinc-200", "text-zinc-600", "font-medium");
         btn.classList.add("bg-zinc-900", "text-white", "font-semibold");
-        renderVideoCards(btn.dataset.filter);
+        renderVideos(btn.dataset.filter);
       });
     });
 
     // SNS Filter Buttons
-    document.querySelectorAll(".sns-filter-btn").forEach(btn => {
+    document.querySelectorAll(".s-filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".sns-filter-btn").forEach(b => {
+        document.querySelectorAll(".s-filter-btn").forEach(b => {
           b.classList.remove("bg-zinc-900", "text-white", "font-semibold");
           b.classList.add("bg-white", "border", "border-zinc-200", "text-zinc-600", "font-medium");
         });
         btn.classList.remove("bg-white", "border", "border-zinc-200", "text-zinc-600", "font-medium");
         btn.classList.add("bg-zinc-900", "text-white", "font-semibold");
-        renderSnsCards(btn.dataset.filter);
+        renderSns(btn.dataset.filter);
       });
     });
 
@@ -685,40 +717,23 @@
       if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
     });
 
-    // Copy to Clipboard + Toast (execCommand fallback for iframe safety)
+    // Copy to Clipboard + Toast
     function copyText(text, message) {
-      const tempInput = document.createElement("textarea");
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand("copy");
-        showToast(message);
-      } catch (err) {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).then(() => showToast(message));
-        }
-      }
-      document.body.removeChild(tempInput);
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.remove("opacity-0");
+        toast.classList.add("opacity-100");
+        setTimeout(() => {
+          toast.classList.remove("opacity-100");
+          toast.classList.add("opacity-0");
+        }, 2200);
+      });
     }
 
-    let toastTimer;
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      toast.textContent = message;
-      toast.classList.remove("opacity-0");
-      toast.classList.add("opacity-100");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("opacity-100");
-        toast.classList.add("opacity-0");
-      }, 2200);
-    }
-
-    // Initial Render
-    renderVideoCards();
-    renderPressCards();
-    renderSnsCards();
+    renderVideos();
+    renderPress();
+    renderSns();
   </script>
 </body>
 </html>
